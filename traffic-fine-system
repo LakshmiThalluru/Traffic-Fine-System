@@ -1,0 +1,28 @@
+offense_history = {}
+speed_limit = 60
+
+name = input("Enter driver name: ")
+speed = int(input("Enter speed: "))
+has_license = input("Do you have a license? (yes/no): ").lower()
+
+fine = 0
+
+if speed > speed_limit:
+    over_speed = speed - speed_limit
+
+    if over_speed <= 10:
+        fine = 500
+    elif over_speed <= 20:
+        fine = 1000
+    else:
+        fine = 2000
+
+    if has_license == "no":
+        fine += 1500
+        print("No license penalty added")
+
+    offense_history[name] = offense_history.get(name, 0) + 1
+    print("Total fine amount:", fine)
+
+else:
+    print("No fine. Drive safely")
